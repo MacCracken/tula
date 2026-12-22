@@ -1,6 +1,6 @@
 # tula — Current State
 
-> **Last refresh**: 2026-11-12 | **Cadence**: every release.
+> **Last refresh**: 2026-12-21 | **Cadence**: every release.
 > `CLAUDE.md` is preferences / process (durable); this file is **state**
 > (volatile) — version, sizes, counts.
 
@@ -23,7 +23,7 @@ consumer-side over-read with `tula_entry_payload_ok`. **105 assertions** across 
 suites (`roundtrip.tcyr` 22 + `sign.tcyr` 8 + `fileio.tcyr` 16 + `dtype.tcyr` 29 +
 `hardening.tcyr` 30), all green; builds + tests warning-clean.
 
-VERSION is **1.13.0** (`tula_version_int()` returns `11300`). 1.0.1–1.1.1 are
+VERSION is **1.13.1** (`tula_version_int()` returns `11301`). 1.0.1–1.1.1 are
 toolchain/dep realigns. **1.1.2 is the P(-1) pass**
 ([audit](../audit/2026-11-04-audit.md)): ten reproduced defects fixed (worst: a
 truncated file crashed `tula_open_mmap` with SIGBUS), hot paths 1.2–11.6× faster
@@ -79,11 +79,12 @@ by Q4_1's rule; `tula_find_sidecar` (and its index and set forms) finds a
 sidecar by suffix. 1.11.0 reads such files; its strict says `TULA_ERR_DTYPE`.
 **1.13.0 — a parallel UINT4 unpack**: `tula_uint4_unpack_par` (ADR 0016), UINT4's unpack on several threads, beside
 `tula_unpack_par` (which still refuses UINT4). ~1.1 Gelem/s at 8 threads.
+**1.13.1 — cyrius 6.7.24 and sigil 3.14.10.** No code, output or format change.
 Post-1.0 work
 accretes under a fresh CHANGELOG `[Unreleased]` and is additive-only (SemVer);
 the maintainer bumps VERSION + renames the section + tags at each subsequent cut.
 
-## Tests, fuzz, gates (1.13.0)
+## Tests, fuzz, gates (1.13.1)
 
 **980 assertions** across 19 suites, all green: `meta.tcyr` 98, `shards.tcyr` 87
 (1.11.0: a written and opened set, every refusal with its code and shard, the
@@ -159,8 +160,8 @@ zero-copy branch, the verity check), `fileio.tcyr` 30,
 
 ## Toolchain
 
-Cyrius pin **6.7.18** (`cyrius.cyml`). Deps: the sigil-consumer stdlib set +
-**sigil 3.13.15** (Ed25519), sigil's latest release and the copy 6.7.18 bundles. Every build resolves
+Cyrius pin **6.7.24** (`cyrius.cyml`). Deps: the sigil-consumer stdlib set +
+**sigil 3.14.10** (Ed25519), sigil's latest release (6.7.24 bundles 3.14.9, so a build notes the difference). Every build resolves
 `[deps.sigil]` **git+tag**, local and CI alike (cyrius ≥ 6.7.6, git first). The sigil
 tag must exist on GitHub for CI + the release to pass.
 
@@ -169,7 +170,7 @@ tree under `build/local-deps/`; `lib/` and `cyrius.lock` stay the tag's. Without
 switch a build prints one `hint:` line naming the unused checkout.
 
 **Pin history:** 6.3.27 → 6.5.27 (2026-08-17) → 6.6.2 (2026-09-11) → 6.6.20
-(2026-11-04, 1.0.3) → 6.7.9 (2026-11-04, 1.1.0) → **6.7.18** (2026-11-04, 1.1.1).
+(2026-11-04, 1.0.3) → 6.7.9 (2026-11-04, 1.1.0) → 6.7.18 (2026-11-04, 1.1.1) → **6.7.24** (2026-12-21, 1.13.1).
 Since 6.6.18, `cyrius distlib` writes a sidecar only for leaves the bundle itself needs.
 tula needs none beyond what sigil's sidecar brings, so there is no `dist/tula.deps`.
 

@@ -7,6 +7,15 @@ All notable changes to `tula` are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-21
+
+### Changed
+
+- **Toolchain: cyrius `6.7.18` → `6.7.24`**, the last 6.7.x release, and **sigil `3.13.15` → `3.14.10`**,
+  its latest release. No source change and no format change: `dist/tula.cyr` differs only in its version, and the
+  suites, the downstream consumer, the real-model inventories, the 2.36 GB big-file gate and the fuzz
+  harness pass. The fs-verity gate was not run: it needs root.
+
 ## [1.13.0] - 2026-11-12
 
 **A parallel UINT4 unpack.** An additive MINOR with no format change
